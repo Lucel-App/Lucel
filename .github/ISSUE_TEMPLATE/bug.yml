@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in Lucel doesn't work the way it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: The quickest way is **Settings › Report a Bug** in Lucel, which adds versions and a diagnosis for you. Everything you write here is public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open …\n2. Click …"
+  - type: input
+    id: lucel
+    attributes:
+      label: Lucel version
+      description: Lucel › About Lucel
+      placeholder: "1.0.6"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "26.2"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac
+      description: Model, and whether it has a notch.
+      placeholder: MacBook Pro 14-inch (M4), with notch
