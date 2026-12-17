@@ -122,12 +122,16 @@ Everything in an issue is public. Please don't paste license keys, tokens or pri
 
 ## Privacy
 
-None of your content leaves your Mac. Lucel talks only to `lucel.app`, and only for:
+None of your content leaves your Mac: prompts, code, screenshots and transcripts stay local. There are no third-party analytics, no crash reporters, no account and no ads.
+
+On its own, Lucel talks to `lucel.app` for:
 
 - **Updates.**
 - **Weather:** your location, rounded to about 1 km, passed on through lucel.app to MET Norway.
 - **Bug reports** that you send yourself.
 - **An anonymous usage statistic**, once a day: version, macOS, Mac model, language, Free or Premium, the modules you turned on and a counter per feature. It is always on and has no switch. It never holds content, names or paths.
+
+It also checks your license with Polar. Everything else, such as GitHub, Spotify, lyrics or AI providers, happens only when you turn that module on, and only with your own accounts and keys.
 
 The details are in the [privacy policy](https://lucel.app/datenschutz).
 
