@@ -5,11 +5,6 @@ document.querySelectorAll('[data-i]').forEach((el) => { el.innerHTML = `<svg><us
 
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
-// Torn edge of the receipt
-$$('.receipt').forEach((el) => {
-  const n = 18, edge = Array.from({ length: n * 2 + 1 }, (_, i) => `${100 - (i * 50) / n}% ${i % 2 ? '100%' : 'calc(100% - 10px)'}`);
-  el.style.clipPath = `polygon(0 0, 100% 0, ${edge.join(', ')})`;
-});
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const out = (v) => 1 - Math.pow(1 - clamp(v), 4);
 const soft = (v) => { const x = clamp(v); return x * x * (3 - 2 * x); };

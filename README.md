@@ -4,7 +4,7 @@
       <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset=".github/assets/hero-phone.png">
       <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/hero.png">
       <source media="(max-width: 600px)" srcset=".github/assets/hero-phone.webp">
-      <img src=".github/assets/hero.webp" width="100%" alt="Lucel. One app. Your whole Mac. Approve agents from the notch, close the lid while they work, and never hit a limit by surprise. Early Access: $19.99 once, later $39.99.">
+      <img src=".github/assets/hero.webp" width="100%" alt="Lucel. One app. Your whole Mac. Approve agents from the notch, close the lid while they work, and never hit a limit by surprise. Early Access: free for 2 days, no account.">
     </picture>
   </a>
 </p>
@@ -19,7 +19,6 @@
   <a href="#for-your-agents"><b>Agents</b></a> &nbsp;·&nbsp;
   <a href="#and-everything-in-between"><b>Your Mac</b></a> &nbsp;·&nbsp;
   <a href="#60-gadgets"><b>60 gadgets</b></a> &nbsp;·&nbsp;
-  <a href="#price"><b>Price</b></a> &nbsp;·&nbsp;
   <a href="#questions"><b>FAQ</b></a> &nbsp;·&nbsp;
   <a href="#privacy"><b>Privacy</b></a> &nbsp;·&nbsp;
   <a href="#report-a-bug"><b>Report a bug</b></a>
@@ -38,7 +37,7 @@ And because your Mac is more than agents, the same app brings back Launchpad, pu
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset=".github/assets/numbers-phone.png">
-    <img src=".github/assets/numbers.png" width="100%" alt="60 gadgets, each one on or off. 13 coding agents you approve from the notch. 70 real widgets for your desktop. $0 a month, you pay once. 2 days to try it, no account.">
+    <img src=".github/assets/numbers.png" width="100%" alt="60 gadgets, each one on or off. 13 coding agents you approve from the notch. 70 real widgets for your desktop. 16 modules in one app. 2 days to try it, no account.">
   </picture>
 </p>
 
@@ -263,22 +262,7 @@ A shelf that appears when you shake a file. A volume slider for every app. Text 
 | a dictation app | **Voice** |
 | a limit tracker for your AI plans | **Hub** |
 | a screen recorder, a teleprompter, a focus timer… | **60 gadgets** |
-| a payment for each of them | **$19.99, once** |
-
-<br>
-
-## Price
-
-<p align="center">
-  <a href="https://github.com/Lucel-App/Lucel/releases/latest">
-    <picture>
-      <source media="(max-width: 600px)" srcset=".github/assets/price-phone.png">
-      <img src=".github/assets/price.png" width="100%" alt="One purchase, all included. Early Access: $19.99 once, later $39.99. Every module, all 60 gadgets, no subscription, no account. Next payment: never.">
-    </picture>
-  </a>
-</p>
-
-**Download it, use every module for 2 days, then decide.** You buy from inside the app, for one Mac. Early Access is $19.99, later Lucel costs $39.99. Polar handles the payment and the tax.
+| a dozen downloads, settings and updates | **one app** |
 
 <br>
 
@@ -308,10 +292,10 @@ The details are in the [privacy policy](https://lucel.app/datenschutz).
 ## Questions
 
 <details>
-<summary><b>What does Lucel cost?</b></summary>
+<summary><b>Is it a subscription?</b></summary>
 <br>
 
-$19.99, once, during Early Access. Later it costs $39.99. That covers every module and every gadget on one Mac. There is no subscription.
+No. You try every module for 2 days, then you buy Lucel once from inside the app. That covers every module and every gadget on one Mac. Polar handles the payment and the tax.
 
 </details>
 
@@ -361,7 +345,7 @@ Choose **Uninstall Lucel** in Settings. It removes the hooks and the helper. The
   <a href="https://github.com/Lucel-App/Lucel/releases/latest">
     <picture>
       <source media="(max-width: 600px)" srcset=".github/assets/end-phone.png">
-      <img src=".github/assets/end.png" width="100%" alt="Your Mac can do more. Try it today. Every module free for 2 days, no account. If it stays: $19.99, once. Download free for Mac.">
+      <img src=".github/assets/end.png" width="100%" alt="Your Mac can do more. Try it today. Every module free for 2 days, no account. No subscription. Download free for Mac.">
     </picture>
   </a>
 </p>
