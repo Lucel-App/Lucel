@@ -1,197 +1,274 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<title>Lucel · README images</title>
-<!--
-  Every <section class="frame" id="…"> becomes .github/assets/<id>.png at 2x (800 pt wide = 1600 px).
-  Render: node .github/readme/render.cjs
-  Look: Lucel's site. Dark, Lucel lilac, the silk background (src/silk.jpg), bold SF Pro, Baskerville italic as the accent.
-  Corners stay transparent, so each card brings its own dark background and reads in GitHub's light and dark mode.
-  Pictures in src/ come from the website (lucel.app) and the DMG window; nothing here is a made-up screenshot.
--->
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: transparent; }
-  body { padding: 40px; display: grid; gap: 40px; justify-content: start; -webkit-font-smoothing: antialiased;
-         font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif; color: #f5f5f7; }
-  :root { --ink: #07030F; --dim: #b9b3c9; --lila: #a98bff; --pink: #F0ABFC; --accent: #7b4ff0; }
-  em { font-family: Baskerville, "Iowan Old Style", Georgia, serif; font-style: italic; font-weight: 400; color: var(--pink);
-       letter-spacing: -.005em; }
-  .frame { position: relative; width: 800px; overflow: hidden; border-radius: 28px; background: var(--ink); isolation: isolate; }
-  .silk { position: absolute; inset: -30px; z-index: -2; background: url(src/silk.jpg) var(--pos, 40% 40%) / var(--size, 140% auto) no-repeat; }
-  .veil { position: absolute; inset: 0; z-index: -1; }
-  .hair { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); pointer-events: none; z-index: 5; }
-  h1, h2 { font-family: -apple-system, "SF Pro Display", sans-serif; font-weight: 700; letter-spacing: -.02em; line-height: 1.04; }
-  h1 em, h2 em { font-size: 1.12em; line-height: .9; }
+<meta name="viewport" content="width=device-width">
+<title>Lucel README images</title>
+<link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<!-- Every section.frame becomes ../assets/<id>.png, rendered at 900 px, and again at 430 px for phones where data-phone is set.
+     data-loop="16" makes it an animated WebP too: cards.js draws the picture for any second of the loop. See render.cjs. -->
 
-  /* Banner */
-  #banner { height: 380px; display: grid; place-items: center; text-align: center; }
-  #banner .veil { background: radial-gradient(ellipse 70% 80% at 50% 46%, rgba(7,3,15,.25), rgba(7,3,15,.82)),
-                              linear-gradient(180deg, rgba(7,3,15,.35), rgba(7,3,15,0) 40%, rgba(7,3,15,.6)); }
-  #banner .brand { display: inline-flex; align-items: center; gap: 14px; font: 700 30px/1 -apple-system, "SF Pro Display", sans-serif;
-                   letter-spacing: -.02em; }
-  #banner .brand img { width: 56px; height: 56px; filter: drop-shadow(0 8px 22px rgba(10,2,30,.6)); }
-  #banner h1 { margin-top: 26px; font-size: 64px; text-shadow: 0 4px 30px rgba(10,2,30,.55); }
-  #banner p { margin: 20px auto 0; max-width: 560px; font-size: 18px; line-height: 1.45; color: #e4def0; text-wrap: balance; }
-
-  /* Download button */
-  #download { width: 380px; height: 92px; border-radius: 46px; display: flex; align-items: center; gap: 18px; padding: 0 30px 0 16px;
-              background: linear-gradient(180deg, #8f6af7, #6a3fe4); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14); }
-  #download .silk { opacity: .35; mix-blend-mode: screen; --pos: 30% 20%; }
-  #download .disc { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.95); flex: none; }
-  #download b { display: block; font: 700 25px/1.1 -apple-system, "SF Pro Display", sans-serif; letter-spacing: -.01em; }
-  #download small { display: block; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.82); }
-  #download .hair { box-shadow: none; }
-
-  /* Feature cards */
-  .card { height: 520px; }
-  .card .silk { opacity: .55; --size: 120% auto; }
-  .card .veil { background: linear-gradient(180deg, rgba(7,3,15,.45) 0%, rgba(7,3,15,.78) 42%, rgba(7,3,15,.92) 100%); }
-  .card header { position: absolute; left: 48px; right: 48px; top: 40px; }
-  .card .kicker { font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--lila); }
-  .card h2 { margin-top: 12px; font-size: 44px; }
-  .card .shot { position: absolute; left: 48px; right: 48px; top: 196px; bottom: -14px; border-radius: 18px 18px 0 0; overflow: hidden;
-                box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.6); background: #111; }
-  .card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 0%); display: block; }
-
-  .card .bar { position: absolute; top: 0; height: 16px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: var(--bg); -webkit-mask: linear-gradient(90deg, #000 92%, transparent); mask: linear-gradient(90deg, #000 92%, transparent); }
-  .card .bar.r { -webkit-mask: linear-gradient(270deg, #000 92%, transparent); mask: linear-gradient(270deg, #000 92%, transparent); }
-
-  /* Guard, set from the site's own Guard copy */
-  #guard .shot { background: radial-gradient(ellipse 90% 90% at 50% 0%, #2a1c55, #0c0818 70%); padding: 28px 30px 0; display: grid;
-                 grid-template-columns: 1.3fr 1fr; gap: 22px; align-items: start; }
-  .panel { border-radius: 22px; background: #000; padding: 20px 22px 22px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 20px 50px rgba(0,0,0,.5); }
-  .panel .top { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--dim); }
-  .panel .top i { width: 10px; height: 10px; border-radius: 50%; background: #ff9f0a; }
-  .panel h3 { margin-top: 12px; font-size: 20px; font-weight: 600; }
-  .chips { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { padding: 5px 11px; border-radius: 999px; background: #1f1f24; font-size: 13px; color: #d7d3e2; }
-  .chip.warn { color: #ffb340; background: rgba(255,159,10,.14); }
-  .code { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: #17141f; font: 15px/1.3 "SF Mono", Menlo, monospace; color: #f5f5f7; }
-  .panel p { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--dim); }
-  .btns { margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end; }
-  .btn { white-space: nowrap; padding: 8px 13px; border-radius: 999px; background: #2a2a2e; font-size: 14px; font-weight: 600; }
-  .btn.go { background: #0a84ff; }
-  .rules { border-radius: 22px; background: rgba(255,255,255,.07); padding: 18px 20px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
-  .rules h4 { font-size: 14px; font-weight: 600; color: var(--dim); }
-  .rule { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 15px; }
-  .rule:last-child { border: 0; }
-  .rule code { font: 15px "SF Mono", Menlo, monospace; }
-  .tag { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-  .tag.p { color: #ff8a80; background: rgba(255,69,58,.14); }
-  .tag.a { color: #ffb340; background: rgba(255,159,10,.14); }
-  .tag.ok { color: #63e08a; background: rgba(48,209,88,.14); }
-  .rules .note { margin-top: 10px; font-size: 13px; color: #8e889c; }
-
-  #dock { height: 452px; }
-
-  /* Install */
-  #install { height: 330px; }
-  #install .silk { opacity: .5; --pos: 70% 30%; }
-  #install .veil { background: linear-gradient(180deg, rgba(7,3,15,.55), rgba(7,3,15,.88)); }
-  #install header { position: absolute; left: 48px; top: 38px; }
-  #install h2 { font-size: 40px; }
-  .steps { position: absolute; left: 48px; right: 48px; bottom: 40px; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 16px; }
-  .step { height: 150px; border-radius: 22px; padding: 18px 20px; background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05));
-          box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.2); display: flex; flex-direction: column; justify-content: space-between; }
-  .step .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); font-weight: 700; font-size: 15px; }
-  .step .row { display: flex; align-items: center; justify-content: space-between; }
-  .step img, .step svg { width: 46px; height: 46px; }
-  .step b { font-size: 18px; white-space: nowrap; font-weight: 700; letter-spacing: -.01em; }
-  .step span { display: block; margin-top: 4px; font-size: 14px; color: var(--dim); }
-</style>
-
-<!-- Banner: icon, name, the site's claim and its hero line -->
-<section class="frame" id="banner">
-  <div class="silk" style="--pos: 38% 30%; --size: 125% auto"></div><div class="veil"></div><div class="hair"></div>
-  <div>
+<section class="frame" id="hero" data-phone data-loop="16" data-still="2.1">
+  <div class="hero__bar">
     <div class="brand"><img src="src/lucel-icon.png" alt="">Lucel</div>
-    <h1>One app.<br><em>Your whole Mac.</em></h1>
+    <div class="offer"><i class="tag">Early Access</i><b>$19.99 once</b><span>later $39.99</span></div>
+  </div>
+  <div class="hero__head">
+    <h1>One app. <span class="shine">Your whole Mac.</span></h1>
     <p>Approve agents from the notch, close the lid while they work, and never hit a limit by surprise.</p>
   </div>
-</section>
+  <div class="stage"><div class="orbit">
+    <div class="tilt"><div class="ringx"><div class="oc" style="--i:0"><div class="oc__f"><i class="ico" data-i="m-agents"></i><b>Agents</b></div></div><div class="oc" style="--i:1"><div class="oc__f"><i class="ico" data-i="m-guard"></i><b>Guard</b></div></div><div class="oc" style="--i:2"><div class="oc__f"><i class="ico" data-i="m-away"></i><b>Away Mode</b></div></div><div class="oc" style="--i:3"><div class="oc__f"><i class="ico" data-i="m-dock"></i><b>Dock</b></div></div><div class="oc" style="--i:4"><div class="oc__f"><i class="ico" data-i="m-launcher"></i><b>Launcher</b></div></div><div class="oc" style="--i:5"><div class="oc__f"><i class="ico" data-i="m-snap"></i><b>Snap</b></div></div><div class="oc" style="--i:6"><div class="oc__f"><i class="ico" data-i="m-clipboard"></i><b>Clipboard</b></div></div><div class="oc" style="--i:7"><div class="oc__f"><i class="ico" data-i="m-widgets"></i><b>Widgets</b></div></div><div class="oc" style="--i:8"><div class="oc__f"><i class="ico" data-i="m-agents"></i><b>Agents</b></div></div><div class="oc" style="--i:9"><div class="oc__f"><i class="ico" data-i="m-guard"></i><b>Guard</b></div></div><div class="oc" style="--i:10"><div class="oc__f"><i class="ico" data-i="m-away"></i><b>Away Mode</b></div></div><div class="oc" style="--i:11"><div class="oc__f"><i class="ico" data-i="m-dock"></i><b>Dock</b></div></div><div class="oc" style="--i:12"><div class="oc__f"><i class="ico" data-i="m-launcher"></i><b>Launcher</b></div></div><div class="oc" style="--i:13"><div class="oc__f"><i class="ico" data-i="m-snap"></i><b>Snap</b></div></div><div class="oc" style="--i:14"><div class="oc__f"><i class="ico" data-i="m-clipboard"></i><b>Clipboard</b></div></div><div class="oc" style="--i:15"><div class="oc__f"><i class="ico" data-i="m-widgets"></i><b>Widgets</b></div></div></div></div>
+    <div class="mac"><div class="bezel"><div class="screen">
+      <div class="wall"></div>
+      <div class="mbar"><i></i><span>Tue 14:41</span></div>
 
-<!-- Download button -->
-<section class="frame" id="download">
-  <div class="silk"></div><div class="hair"></div>
-  <div class="disc">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6a3fe4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg>
-  </div>
-  <div><b>Download for Mac</b><small>Latest release · notarized DMG</small></div>
-</section>
+      <div class="dock" data-sc="dock"><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#0a84ff 82%,#fff),#0a84ff)" data-i="g-finder"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff9f0a 82%,#fff),#ff9f0a)" data-i="g-search"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#2c2c33 82%,#fff),#2c2c33)" data-i="g-terminal"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#30d158 82%,#fff),#30d158)" data-i="g-notes2"></i><span class="dw"><i class="cover"></i><span><b>Slow Tide</b><small>Aurora Hall</small></span></span><span class="dw"><i class="cal"><u>TUE</u>3</i><span><b>Design Review</b><small>in 19 min</small></span></span></div>
 
-<section class="frame card" id="island">
-  <div class="silk"></div><div class="veil"></div><div class="hair"></div>
-  <header><div class="kicker">Island · agents in the notch</div><h2>Your agents ask.<br><em>The notch answers.</em></h2></header>
-  <div class="shot" style="--focus: 55% 0%"><img src="src/island.jpg" alt="">
-    <!-- The site's picture has the site's own links in its menu bar; blur them into an empty bar, the notch panel stays as it is. -->
-    <i class="bar" style="left: 0; width: 30.5%; --bg: linear-gradient(90deg, rgba(50,26,140,.94), rgba(58,30,155,.94))"></i><i class="bar r" style="left: 71.2%; right: 0; --bg: linear-gradient(90deg, rgba(62,34,160,.94), rgba(66,36,166,.94))"></i></div>
-</section>
+      <div class="grid" data-sc="launcher"><div class="veil"></div><div class="search"><svg><use href="#g-search"/></svg>Search apps</div><div class="apps"><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#0a84ff 82%,#fff),#0a84ff)" data-i="g-calendar2"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#7b4ff0 82%,#fff),#7b4ff0)" data-i="g-camera"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#30d158 82%,#fff),#30d158)" data-i="g-notes2"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#64d2ff 82%,#fff),#64d2ff)" data-i="g-terminal"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff9f0a 82%,#fff),#ff9f0a)" data-i="g-player"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff375f 82%,#fff),#ff375f)" data-i="g-tasks"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff8fc7 82%,#fff),#ff8fc7)" data-i="g-search"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#64d2ff 82%,#fff),#64d2ff)" data-i="g-finder"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff9f0a 82%,#fff),#ff9f0a)" data-i="g-translate"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#0a84ff 82%,#fff),#0a84ff)" data-i="g-sales"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff8fc7 82%,#fff),#ff8fc7)" data-i="g-clip"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff375f 82%,#fff),#ff375f)" data-i="g-emoji"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#7b4ff0 82%,#fff),#7b4ff0)" data-i="g-batteries"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#30d158 82%,#fff),#30d158)" data-i="g-control"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#30d158 82%,#fff),#30d158)" data-i="g-record"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff375f 82%,#fff),#ff375f)" data-i="g-pomodoro"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff8fc7 82%,#fff),#ff8fc7)" data-i="g-devtools"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#7b4ff0 82%,#fff),#7b4ff0)" data-i="g-lyrics"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#0a84ff 82%,#fff),#0a84ff)" data-i="g-stats"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff9f0a 82%,#fff),#ff9f0a)" data-i="g-localsend"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#64d2ff 82%,#fff),#64d2ff)" data-i="g-sounds"></i></div></div>
 
-<section class="frame card" id="guard">
-  <div class="silk" style="--pos: 80% 60%"></div><div class="veil"></div><div class="hair"></div>
-  <header><div class="kicker">Guard · rules for your agents</div><h2>Your rules.<br><em>Even at 3 a.m.</em></h2></header>
-  <div class="shot">
-    <div class="panel">
-      <div class="top"><i></i>Claude Code · lucel-app · feat/checkout</div>
-      <h3>Guard stopped a command</h3>
-      <div class="chips"><span class="chip warn">Always ask</span><span class="chip">1 command</span></div>
-      <div class="code">git push --force origin main</div>
-      <p>Only a click allows it, and only once.</p>
-      <div class="btns"><span class="btn">Deny</span><span class="btn">Edit Scope…</span><span class="btn go">Allow Once</span></div>
+      <div data-sc="snap" class="zone"></div>
+      <div data-sc="snap" class="win" id="winA"><div class="dots"><i></i><i></i><i></i></div><p class="c1" style="width:34%"></p><p style="width:62%"></p><p class="c2" style="width:48%"></p><p style="width:70%"></p><p class="c4" style="width:40%"></p><p style="width:56%"></p><p class="c3" style="width:30%"></p></div>
+      <div data-sc="snap" class="win win--light" id="winB"><div class="dots"><i></i><i></i><i></i></div><p class="photo"></p><p style="width:66%"></p><p style="width:82%"></p><p style="width:48%"></p></div>
+      <div data-sc="snap" class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd></div>
+
+      <div class="clip" data-sc="clip">
+        <div class="q"><svg><use href="#g-search"/></svg>Search your clipboard</div>
+        <div class="row on"><i style="background:#fff"></i><code>npm test -- checkout</code><kbd>⏎</kbd></div>
+        <div class="row"><i style="background:#64d2ff"></i>https://lucel.app<kbd>⌘2</kbd></div>
+        <div class="row"><i style="background:#7b4ff0"></i><code>#7B4FF0</code><kbd>⌘3</kbd></div>
+        <div class="row"><i style="background:#ff8fc7"></i>checkout-final@2x.png<kbd>⌘4</kbd></div>
+        <div class="row"><i style="background:#30d158"></i>Add a coupon field to the cart<kbd>⌘5</kbd></div>
+      </div>
+
+      <div class="notch">
+        <div class="np"><i class="ico" data-i="m-agents"></i><span class="who"><b>Claude Code</b><small>wants to run a command</small></span><em class="proj">my-app</em><code>npm run deploy</code><span class="btns"><b>Deny</b><b>Allow</b></span></div>
+        <div class="np np--done"><span>Allowed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.6 4.6L19 7.6"/></svg></div>
+      </div>
+      <div class="cursor"><svg viewBox="0 0 24 24"><path d="M5 2.5v17l4.4-4.1 2.9 6.6 3-1.3-2.9-6.5h6.1z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    </div></div><div class="base"></div></div>
+  </div></div>
+  <div class="hero__cap">
+    <div class="caps">
+      <p>Your agents ask. <span>The notch answers.</span></p>
+      <p>Your Dock. <span>With everything in it.</span></p>
+      <p>Launchpad is back. <span>With search.</span></p>
+      <p>Every window. <span>In its place.</span></p>
+      <p>Everything you copied. <span>One double-tap away.</span></p>
     </div>
-    <div class="rules">
-      <h4>Rules</h4>
-      <div class="rule"><code>.env</code><span class="tag p">Protected</span></div>
-      <div class="rule"><code>rm -rf</code><span class="tag a">Always ask</span></div>
-      <div class="rule"><code>~/Projects</code><span class="tag ok">Allowed</span></div>
-      <div class="note">Every decision is logged.</div>
-    </div>
-  </div>
-</section>
-
-<section class="frame card" id="hub">
-  <div class="silk" style="--pos: 20% 70%"></div><div class="veil"></div><div class="hair"></div>
-  <header><div class="kicker">Hub · limits, cost and servers</div><h2>Know your limits.<br><em>Before you hit them.</em></h2></header>
-  <div class="shot" style="--focus: 0% 0%"><img src="src/hub.jpg" alt=""></div>
-</section>
-
-<section class="frame card" id="dock">
-  <div class="silk" style="--pos: 60% 20%"></div><div class="veil"></div><div class="hair"></div>
-  <header><div class="kicker">Dock · apps and live widgets</div><h2>Your Dock,<br><em>with everything in it.</em></h2></header>
-  <div class="shot" style="--focus: 50% 100%"><img src="src/dock.jpg" alt=""></div>
-</section>
-
-<section class="frame card" id="widgets">
-  <div class="silk" style="--pos: 30% 80%"></div><div class="veil"></div><div class="hair"></div>
-  <header><div class="kicker">Widgets and gadgets</div><h2>Your whole Mac.<br><em>Not just the notch.</em></h2></header>
-  <div class="shot" style="--focus: 50% 0%"><img src="src/widgets.jpg" alt=""></div>
-</section>
-
-<section class="frame card" id="unlock">
-  <div class="silk" style="--pos: 50% 50%"></div><div class="veil"></div><div class="hair"></div>
-  <header><div class="kicker">Unlock · off by default</div><h2>Look at your Mac.<br><em>That’s all it takes.</em></h2></header>
-  <div class="shot" style="--focus: 50% 0%"><img src="src/unlock.jpg" alt=""></div>
-</section>
-
-<section class="frame" id="install">
-  <div class="silk"></div><div class="veil"></div><div class="hair"></div>
-  <header><h2>Install in <em>three steps.</em></h2></header>
-  <div class="steps">
-    <div class="step">
-      <div class="row"><span class="n">1</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></div>
-      <div><b>Download</b><span>The DMG from Releases</span></div>
-    </div>
-    <div class="step">
-      <div class="row"><span class="n">2</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#f5f5f7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h9A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg></div>
-      <div><b>Drag to Applications</b><span>Right in the DMG window</span></div>
-    </div>
-    <div class="step">
-      <div class="row"><span class="n">3</span><img src="src/lucel-icon.png" alt=""></div>
-      <div><b>Open Lucel</b><span>Updates come in the app</span></div>
-    </div>
+    <div class="steps"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
   </div>
 </section>
+
+<section class="frame bare" id="download"><div class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M6.8 10.4 12 15.6l5.2-5.2M5 20h14"/></svg>Download free for Mac</div></section>
+
+<section class="frame" id="numbers" data-phone>
+  <div><b>60</b><span>gadgets, each one on or off</span></div>
+  <div><b>13</b><span>coding agents you approve from the notch</span></div>
+  <div><b>70</b><span>real widgets for your desktop</span></div>
+  <div><b class="shine">$0</b><span>a month. You pay once.</span></div>
+  <div><b>2</b><span>days to try it, no account</span></div>
+  <div class="phone-only"><b>16</b><span>modules in one app</span></div>
+</section>
+
+<section class="frame" id="notch" data-phone data-loop="8" data-scale="2" data-still="2">
+  <div class="head"><div class="eyebrow">Island</div><h2>Your agents ask.<span>The notch answers.</span></h2></div>
+  <div class="desk">
+    <div class="desk__bar"><i></i><span>Tue 14:41</span></div>
+    <div class="big">
+      <div class="big__in" data-ask>
+        <div class="big__top"><i class="ico" data-i="m-agents"></i><div><b>Claude Code</b><small>wants to edit a file</small></div><em>my-app</em></div>
+        <div class="diff"><p><span>checkout/page.tsx</span><span>+2 −1</span></p><p class="m">- const total = cart.sum</p><p class="p">+ const tax = getTax(cart)</p><p class="p">+ const total = cart.sum + tax</p></div>
+        <div class="big__btns"><b>Deny</b><b>Always Allow</b><b>Allow</b></div>
+      </div>
+      <div class="big__in" data-ask>
+        <div class="big__top"><i class="ico" data-i="m-agents"></i><div><b>Codex</b><small>wants to run a command</small></div><em>api</em></div>
+        <div class="diff"><p><span>Terminal</span><span>api</span></p><p>$ npm test -- checkout</p></div>
+        <div class="big__btns"><b>Deny</b><b>Always Allow</b><b>Allow</b></div>
+      </div>
+      <div class="pill" data-pill><i class="live"></i><b>2 agents working</b></div>
+    </div>
+    <div class="cursor"><svg viewBox="0 0 24 24"><path d="M5 2.5v17l4.4-4.1 2.9 6.6 3-1.3-2.9-6.5h6.1z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  </div>
+  <div class="agents"><p>Approve 13 agents without leaving what you’re doing.</p><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Copilot CLI</span><span>Windsurf</span><span>OpenCode</span><span>Droid</span><span>Antigravity CLI</span><span>Qwen Code</span><span>Qoder</span><span>CodeBuddy</span><span>Crush</span><span>ZCode</span></div>
+</section>
+
+<section class="frame" id="away" data-phone>
+  <svg class="stars" width="900" height="330" viewBox="0 0 900 330" fill="#fff"><circle cx="644" cy="298" r="1.00" opacity="0.75"/><circle cx="841" cy="67" r="1.35" opacity="0.30"/><circle cx="335" cy="245" r="1.00" opacity="0.60"/><circle cx="729" cy="103" r="1.70" opacity="0.30"/><circle cx="223" cy="281" r="1.35" opacity="0.60"/><circle cx="617" cy="139" r="1.00" opacity="0.30"/><circle cx="814" cy="228" r="1.35" opacity="0.45"/><circle cx="111" cy="317" r="1.70" opacity="0.60"/><circle cx="702" cy="264" r="1.70" opacity="0.45"/><circle cx="899" cy="33" r="1.00" opacity="0.60"/><circle cx="590" cy="300" r="1.00" opacity="0.45"/><circle cx="787" cy="69" r="1.35" opacity="0.60"/><circle cx="281" cy="247" r="1.00" opacity="0.30"/><circle cx="675" cy="105" r="1.70" opacity="0.60"/><circle cx="872" cy="194" r="1.00" opacity="0.75"/><circle cx="169" cy="283" r="1.35" opacity="0.30"/><circle cx="760" cy="230" r="1.35" opacity="0.75"/><circle cx="57" cy="319" r="1.70" opacity="0.30"/><circle cx="648" cy="266" r="1.70" opacity="0.75"/><circle cx="845" cy="35" r="1.00" opacity="0.30"/><circle cx="536" cy="302" r="1.00" opacity="0.75"/><circle cx="733" cy="71" r="1.35" opacity="0.30"/><circle cx="227" cy="249" r="1.00" opacity="0.60"/><circle cx="621" cy="107" r="1.70" opacity="0.30"/><circle cx="818" cy="196" r="1.00" opacity="0.45"/></svg>
+  <div class="moon"></div>
+  <div class="head"><div class="eyebrow">Away Mode</div><h2>Close the lid.<span>They keep coding.</span></h2></div>
+  <div class="floaters">
+    <span><i class="ico" data-i="m-agents"></i><em><b>3 agents working</b><small>for 2 h 14 min</small></em></span>
+    <span><i class="ico" data-i="m-guard"></i><em><b>Guard is on</b><small>1 command stopped</small></em></span>
+    <span><i class="ico" data-i="m-wrapped"></i><em><b>Report is waiting</b><small>for when you’re back</small></em></span>
+  </div>
+  <div class="lid"><div class="lid__beam"></div><div class="lid__top"></div><div class="lid__gap"></div><div class="lid__base"></div><div class="lid__floor"></div></div>
+  <div class="table">Battery and heat limits stay on.</div>
+</section>
+
+<section class="frame bare" id="agents" data-phone><div class="bento">
+  <div class="tile"><header><i class="ico" data-i="m-guard"></i>Guard</header><h3>Your rules. <span>Even at 3 a.m.</span></h3>
+    <div class="scene list"><span><code>.env</code><em class="stop">protected</em></span><span><code>rm -rf</code><em class="ask">always asks</em></span><span><code>~/Projects</code><em class="okc">allowed</em></span></div></div>
+  <div class="tile"><header><i class="ico" data-i="m-hub"></i>Hub</header><h3>Know your limits. <span>Before you hit them.</span></h3>
+    <div class="scene limits"><div><b>Claude Code</b><em>62%</em><u><i style="width:62%"></i></u></div><div><b>Codex</b><em>23%</em><u><i style="width:23%;--c:var(--ok)"></i></u></div><span class="warn">Full around 15:40 at this pace</span></div></div>
+  <div class="tile"><header><i class="ico" data-i="m-shot"></i>Shot</header><h3>Show it once. <span>Your agent gets the rest.</span></h3>
+    <div class="scene shotbox"><i style="left:22px;top:24px;width:42%;height:13px;background:rgba(255,255,255,.34)"></i><i style="left:22px;top:52px;right:22px;height:8px"></i><i style="left:22px;top:72px;width:56%;height:8px"></i><i style="left:34px;top:120px;width:104px;height:34px;border-radius:10px;background:var(--accent)"></i><i class="mark" style="left:22px;top:108px;width:128px;height:58px"></i><em style="left:164px;top:119px">Button sits too low</em></div></div>
+  <div class="tile"><header><i class="ico" data-i="m-voice"></i>Voice</header><h3>Say the file. <span>Your agent gets the path.</span></h3>
+    <div class="scene"><div class="wave"><i style="height:28%"></i><i style="height:52%"></i><i style="height:76%"></i><i style="height:44%"></i><i style="height:88%"></i><i style="height:60%"></i><i style="height:36%"></i><i style="height:72%"></i><i style="height:96%"></i><i style="height:54%"></i><i style="height:30%"></i><i style="height:66%"></i><i style="height:84%"></i><i style="height:48%"></i><i style="height:26%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:40%"></i><i style="height:64%"></i><i style="height:90%"></i><i style="height:50%"></i><i style="height:32%"></i></div><div class="say"><b>“the checkout page”</b><code>@app/checkout/page.tsx</code></div></div></div>
+  <div class="tile"><header><i class="ico" data-i="m-checkpoints"></i>Checkpoints</header><h3>Your agent stops. <span>Your project is saved.</span></h3>
+    <div class="scene line"><span><i></i>10:02</span><span><i></i>10:17</span><span><i></i>10:31</span><span class="now"><i></i>Now</span></div></div>
+  <div class="tile"><header><i class="ico" data-i="m-prompts"></i>Prompts</header><h3>Your best prompts. <span>They fill themselves in.</span></h3>
+    <div class="scene pr"><span>Fix the last error<code>{{last_error}}</code></span><span>Review my changes<code>{{diff}}</code></span></div></div>
+  <div class="tile week"><section><header><i class="ico" data-i="m-wrapped"></i>Wrapped</header><h3>Your week, <span>ready to share.</span></h3></section><div><b>42</b><small>sessions</small></div><div><b>118</b><small>approvals</small></div><div><b>31</b><small>hours</small></div></div>
+</div></section>
+
+<section class="frame" id="dock" data-phone>
+  <div class="head"><div class="eyebrow">Dock</div><h2>Your Dock,<span>with everything in it.</span></h2></div>
+  <div class="screen"><div class="wall"></div>
+    <div class="peek"><div class="win"><div class="dots"><i></i><i></i><i></i></div><p class="c1" style="width:40%"></p><p style="width:66%"></p><p class="c2" style="width:52%"></p></div><div class="win win--light"><div class="dots"><i></i><i></i><i></i></div><p style="width:70%"></p><p style="width:48%"></p><p style="width:60%"></p></div></div>
+    <div class="card"><small>Next up</small><strong>Design Review</strong><span>15:00 – 15:30</span><b>Join</b></div>
+    <div class="dock"><i class="wide-only"><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#0a84ff 82%,#fff),#0a84ff)" data-i="g-finder"></i></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#2c2c33 82%,#fff),#2c2c33)" data-i="g-terminal"></i><i class="wide-only"><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#30d158 82%,#fff),#30d158)" data-i="g-notes2"></i></i><span class="dw"><i class="ico tone" style="--s:6.6cqw;--t:#0b0b0d" data-i="m-agents"></i><span><b>2 working</b><small>1 needs you</small></span></span><i class="wide-only"><span class="dw"><i class="cover"></i><span><b>Slow Tide</b><small>Aurora Hall</small></span></span></i><span class="dw"><i class="cal"><u>TUE</u>3</i><span><b>Design Review</b><small>in 19 min</small></span></span></div></div>
+</section>
+
+<section class="frame bare" id="mac" data-phone><div class="bento">
+  <div class="tile"><header><i class="ico" data-i="m-launcher"></i>Launcher</header><h3>Launchpad is back. <span>With search and folders.</span></h3>
+    <div class="screen" id="t-launch"><div class="wall"></div><div class="veil2"></div><div class="mini"><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#0a84ff 82%,#fff),#0a84ff)" data-i="g-calendar2"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#7b4ff0 82%,#fff),#7b4ff0)" data-i="g-camera"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#30d158 82%,#fff),#30d158)" data-i="g-notes2"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#64d2ff 82%,#fff),#64d2ff)" data-i="g-terminal"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff9f0a 82%,#fff),#ff9f0a)" data-i="g-player"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff375f 82%,#fff),#ff375f)" data-i="g-tasks"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff8fc7 82%,#fff),#ff8fc7)" data-i="g-search"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#64d2ff 82%,#fff),#64d2ff)" data-i="g-finder"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff9f0a 82%,#fff),#ff9f0a)" data-i="g-translate"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#0a84ff 82%,#fff),#0a84ff)" data-i="g-sales"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff8fc7 82%,#fff),#ff8fc7)" data-i="g-clip"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#ff375f 82%,#fff),#ff375f)" data-i="g-emoji"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#7b4ff0 82%,#fff),#7b4ff0)" data-i="g-batteries"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#30d158 82%,#fff),#30d158)" data-i="g-control"></i><i class="ico tone" style="--t:linear-gradient(180deg,color-mix(in srgb,#30d158 82%,#fff),#30d158)" data-i="g-record"></i></div></div></div>
+  <div class="tile"><header><i class="ico" data-i="m-clipboard"></i>Clipboard</header><h3>Everything you copied. <span>One double-tap away.</span></h3>
+    <div class="screen" id="t-clip"><div class="wall"></div><div class="clip"><div class="q"><svg><use href="#g-search"/></svg>Search your clipboard</div><div class="row on"><i style="background:#fff"></i><code>npm test -- checkout</code><kbd>⏎</kbd></div><div class="row"><i style="background:#7b4ff0"></i><code>#7B4FF0</code><kbd>⌘2</kbd></div><div class="row"><i style="background:#ff8fc7"></i>checkout-final@2x.png<kbd>⌘3</kbd></div></div></div></div>
+  <div class="tile"><header><i class="ico" data-i="m-snap"></i>Snap</header><h3>Every window. <span>In its place.</span></h3>
+    <div class="screen" id="t-snap"><div class="wall"></div>
+      <div class="win" style="left:12px;top:12px;bottom:12px;width:calc(50% - 16px)"><div class="dots"><i></i><i></i><i></i></div><p class="c1" style="width:44%"></p><p style="width:72%"></p><p class="c2" style="width:56%"></p><p style="width:80%"></p><p class="c4" style="width:38%"></p><p style="width:64%"></p></div>
+      <div class="win win--light" style="right:12px;top:12px;height:calc(50% - 16px);width:calc(50% - 16px)"><div class="dots"><i></i><i></i><i></i></div><p style="width:70%"></p><p style="width:52%"></p></div>
+      <div class="zone" style="right:12px;bottom:12px;height:calc(50% - 16px);width:calc(50% - 16px)"></div>
+      <div class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd></div></div></div>
+  <div class="tile"><header><i class="ico" data-i="m-menubar"></i>Menu Bar</header><h3>Your Mac, <span>live in the menu bar.</span></h3>
+    <div class="screen" id="t-bar"><div class="wall"></div><div class="mbar chips"><span><svg><use href="#m-hub"/></svg>62%</span><span class="on"><svg><use href="#g-stats"/></svg>18%</span><span><svg><use href="#g-batteries"/></svg>82%</span><span>14:41</span></div>
+      <div class="mpanel"><div><small>CPU</small><b>18%</b></div><svg viewBox="0 0 230 76" fill="none" preserveAspectRatio="none"><path d="M0 58 C16 54 22 30 38 34 S64 62 80 52 S104 14 122 22 S150 58 168 48 S200 26 230 34 V76 H0Z" fill="rgba(169,139,255,.25)"/><path d="M0 58 C16 54 22 30 38 34 S64 62 80 52 S104 14 122 22 S150 58 168 48 S200 26 230 34" stroke="#a98bff" stroke-width="3"/></svg><p><span>Memory</span><b style="font:600 15.5px/1.2 var(--text)">21.4 GB</b></p></div></div></div>
+</div></section>
+
+<section class="frame" id="widgets" data-phone>
+  <div class="head"><div class="eyebrow">Widgets</div><h2>Your Mac, at a glance.<span>Right on the desktop.</span></h2></div>
+  <div class="screen"><div class="wall"></div>
+    <div class="w" data-w="usage"><div class="ringc" style="--v:62%">62</div><small style="text-align:center">Claude · 5 h</small></div>
+    <div class="w" data-w="next"><small style="color:#ff8a80;font-weight:700">Tuesday 3</small><p><i style="background:#ff453a"></i><span><strong>Design Review</strong><small>15:00 · in 19 min</small></span></p><p><i style="background:#0a84ff"></i><span><strong>Standup</strong><small>16:30</small></span></p></div>
+    <div class="w" data-w="clock"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#f5f5f7"/><line x1="50" y1="9" x2="50" y2="17" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" transform="rotate(0 50 50)"/><line x1="50" y1="9" x2="50" y2="13" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" transform="rotate(30 50 50)"/><line x1="50" y1="9" x2="50" y2="13" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" transform="rotate(60 50 50)"/><line x1="50" y1="9" x2="50" y2="17" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" transform="rotate(90 50 50)"/><line x1="50" y1="9" x2="50" y2="13" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" transform="rotate(120 50 50)"/><line x1="50" y1="9" x2="50" y2="13" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" transform="rotate(150 50 50)"/><line x1="50" y1="9" x2="50" y2="17" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" transform="rotate(180 50 50)"/><line x1="50" y1="9" x2="50" y2="13" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" transform="rotate(210 50 50)"/><line x1="50" y1="9" x2="50" y2="13" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" transform="rotate(240 50 50)"/><line x1="50" y1="9" x2="50" y2="17" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round" transform="rotate(270 50 50)"/><line x1="50" y1="9" x2="50" y2="13" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" transform="rotate(300 50 50)"/><line x1="50" y1="9" x2="50" y2="13" stroke="#1d1d1f" stroke-width="1.8" stroke-linecap="round" transform="rotate(330 50 50)"/><line x1="50" y1="50" x2="50" y2="27" stroke="#1d1d1f" stroke-width="4.6" stroke-linecap="round" transform="rotate(80 50 50)"/><line x1="50" y1="50" x2="50" y2="17" stroke="#1d1d1f" stroke-width="3.2" stroke-linecap="round" transform="rotate(246 50 50)"/><circle cx="50" cy="50" r="3.6" fill="#ff453a"/></svg></div>
+    <div class="w" data-w="git"><small style="font-weight:700">Git</small><p><strong>my-app</strong><code>feat/checkout</code><em class="okc">↑2</em></p><p><strong>api</strong><code>main</code><em style="color:#b9b7cf">clean</em></p><p><strong>website</strong><code>main</code><em class="ask">↓1</em></p></div>
+    <div class="w" data-w="play"><i class="cover"></i><strong>Slow Tide</strong><small>Aurora Hall</small></div>
+    <div class="w" data-w="todo"><small style="font-weight:700">To-Do</small><p data-done><i></i>Fix checkout test</p><p><i></i>Review #128</p><p><i></i>Book train</p></div>
+  </div>
+</section>
+
+<section class="frame" id="gadgets" data-phone>
+  <div class="head"><div class="eyebrow">Gadgets</div><h2>60 gadgets.<span>Each one on or off.</span></h2></div>
+  <div class="wallx"><i class="ico" data-i="g-tray"></i><i class="ico" data-i="g-transform"></i><i class="ico" data-i="g-quick"></i><i class="ico" data-i="g-glances"></i><i class="ico" data-i="g-hud2"></i><i class="ico off" data-i="g-live2"></i><i class="ico" data-i="g-reply"></i><i class="ico" data-i="g-meet"></i><i class="ico" data-i="g-watch"></i><i class="ico off" data-i="g-prompter"></i><i class="ico" data-i="g-lock"></i><i class="ico" data-i="g-player"></i><i class="ico" data-i="g-fullmusic"></i><i class="ico" data-i="g-lyrics"></i><i class="ico" data-i="g-queue"></i><i class="ico" data-i="g-pets"></i><i class="ico off" data-i="g-sounds"></i><i class="ico" data-i="g-ring"></i><i class="ico" data-i="g-clip"></i><i class="ico" data-i="g-textbar"></i><i class="ico" data-i="g-search"></i><i class="ico" data-i="g-hyper"></i><i class="ico off" data-i="g-pomodoro"></i><i class="ico" data-i="g-breaks"></i><i class="ico" data-i="g-calendar2"></i><i class="ico off" data-i="g-notes2"></i><i class="ico" data-i="g-tasks"></i><i class="ico" data-i="g-translate"></i><i class="ico" data-i="g-emoji"></i><i class="ico" data-i="g-sales"></i><i class="ico" data-i="g-appvol"></i><i class="ico" data-i="g-sources"></i><i class="ico" data-i="g-agents"></i><i class="ico off" data-i="g-mcp"></i><i class="ico" data-i="g-openrouter"></i><i class="ico" data-i="g-aistats"></i><i class="ico" data-i="g-removebg"></i><i class="ico" data-i="g-transcribe"></i><i class="ico off" data-i="g-ocr"></i><i class="ico" data-i="g-record"></i><i class="ico" data-i="g-camera"></i><i class="ico off" data-i="g-element"></i><i class="ico" data-i="g-finder"></i><i class="ico" data-i="g-localsend"></i><i class="ico" data-i="g-launchers"></i><i class="ico" data-i="g-menubar2"></i><i class="ico off" data-i="g-control"></i><i class="ico" data-i="g-scroll"></i><i class="ico" data-i="g-keys"></i><i class="ico" data-i="g-edges"></i><i class="ico" data-i="g-lid"></i><i class="ico" data-i="g-cleaner"></i><i class="ico off" data-i="g-awake2"></i><i class="ico" data-i="g-batteries"></i><i class="ico" data-i="g-stats"></i><i class="ico off" data-i="g-snap"></i><i class="ico" data-i="g-switcher"></i><i class="ico" data-i="g-builds"></i><i class="ico" data-i="g-devtools"></i><i class="ico" data-i="g-terminal"></i></div>
+</section>
+
+<section class="frame" id="price" data-phone>
+  <div>
+    <i class="tag">Early Access</i>
+    <h2>One purchase. All included.</h2>
+    <div class="amount"><b>$19.99</b><span>once.<br>Later $39.99.</span></div>
+    <ul class="points"><li>Every module</li><li>All 60 gadgets</li><li>No subscription</li><li>No account</li></ul>
+    <div class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M6.8 10.4 12 15.6l5.2-5.2M5 20h14"/></svg>Download free</div>
+  </div>
+  <div class="receipt">
+    <div class="brand"><img src="src/lucel-icon.png" alt="">Lucel</div><small>YOUR PURCHASE</small>
+    <hr><p>Every module<span>included</span></p><p>60 gadgets<span>included</span></p><p>Account<span>not needed</span></p><hr>
+    <p class="sum">Total, once<b>$19.99</b></p><p class="never">Next payment<b>Never</b></p>
+  </div>
+</section>
+
+<section class="frame" id="end" data-phone>
+  <img src="src/lucel-icon.png" alt="">
+  <h2>Your Mac can do more.<br><span class="shine" style="display:inline">Try it today.</span></h2>
+  <p class="lead">Every module free for 2 days, no account. If it stays: $19.99, once.</p>
+  <div class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M6.8 10.4 12 15.6l5.2-5.2M5 20h14"/></svg>Download free for Mac</div>
+</section>
+
+<!-- Lucel’s own icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="g-agents" viewBox="0 0 24 24"><path d="M6.2 8.2l4.3 3.8-4.3 3.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="14.9" width="6.4" height="2.3" rx="1.15" fill="currentColor"/></symbol>
+<symbol id="g-aistats" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5V13M10 19.5V8M15 19.5v-9M20 19.5V5"/></g></g></symbol>
+<symbol id="g-appvol" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></g></symbol>
+<symbol id="g-awake2" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2M11 3.5v2M14 3.5v2"/></g></g></symbol>
+<symbol id="g-batteries" viewBox="0 0 24 24"><rect x="2.4" y="7.2" width="17.2" height="9.6" rx="2.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4.6" y="9.4" width="10.4" height="5.2" rx="1.4" fill="currentColor"/><path d="M21.6 10.3v3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="g-breaks" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2M11 3.5v2M14 3.5v2"/></g></g></symbol>
+<symbol id="g-builds" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 1 1-2.1-5M19 4.5V8h-3.5"/></g></g></symbol>
+<symbol id="g-calendar2" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></g></g></symbol>
+<symbol id="g-camera" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.5l5-2.5v8l-5-2.5"/></g></g></symbol>
+<symbol id="g-cleaner" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/></g></g></symbol>
+<symbol id="g-clip" viewBox="0 0 24 24"><rect x="5.2" y="4.6" width="13.6" height="16.2" rx="2.6" fill="currentColor"/><rect x="8.6" y="2.8" width="6.8" height="4" rx="1.4" fill="var(--zi-bg,#fff)" stroke="currentColor" stroke-width="1.3"/><g fill="var(--zi-bg,#fff)"><rect x="8.2" y="10.4" width="7.6" height="1.8" rx=".9"/><rect x="8.2" y="13.9" width="5.2" height="1.8" rx=".9"/></g></symbol>
+<symbol id="g-control" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.5" y="5.9" width="17" height="2.3" rx="1.15"/><rect x="3.5" y="10.9" width="17" height="2.3" rx="1.15"/><rect x="3.5" y="15.9" width="17" height="2.3" rx="1.15"/></g><g fill="currentColor" stroke="var(--zi-bg,#fff)" stroke-width="1.1"><circle cx="8.6" cy="7.05" r="2.75"/><circle cx="15.6" cy="12.05" r="2.75"/><circle cx="10.6" cy="17.05" r="2.75"/></g></symbol>
+<symbol id="g-devtools" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/></g></g></symbol>
+<symbol id="g-edges" viewBox="0 0 24 24"><g fill="currentColor"><rect x="7.1" y="4.6" width="2.5" height="9.5" rx="1.25"/><rect x="10.05" y="3.1" width="2.5" height="10.5" rx="1.25"/><rect x="13" y="3.9" width="2.5" height="9.8" rx="1.25"/><rect x="15.95" y="6.2" width="2.4" height="8.4" rx="1.2"/><rect x="7.1" y="10.2" width="11.25" height="10.4" rx="4.6"/><rect x="4.2" y="11.2" width="2.5" height="7" rx="1.25" transform="rotate(-32 5.45 14.7)"/></g></symbol>
+<symbol id="g-element" viewBox="0 0 24 24"><path d="M4.2 8.6V6.6a2.4 2.4 0 0 1 2.4-2.4h2M15.4 4.2h2a2.4 2.4 0 0 1 2.4 2.4v2M19.8 15.4v2a2.4 2.4 0 0 1-2.4 2.4h-2M8.6 19.8h-2a2.4 2.4 0 0 1-2.4-2.4v-2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="3.1" fill="currentColor"/></symbol>
+<symbol id="g-emoji" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.6 2.6C19.6 15.4 12 20 12 20z"/></symbol>
+<symbol id="g-finder" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></g></g></symbol>
+<symbol id="g-fullmusic" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></g></g></symbol>
+<symbol id="g-glances" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></g></symbol>
+<symbol id="g-hud2" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></g></g></symbol>
+<symbol id="g-hyper" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 9V6.6A2.4 2.4 0 1 0 6.6 9H9zm0 0h6m-6 0v6m6-6V6.6A2.4 2.4 0 1 1 17.4 9H15zm0 0v6m0 0h2.4a2.4 2.4 0 1 1-2.4 2.4V15zm0 0H9m0 0v2.4A2.4 2.4 0 1 1 6.6 15H9z"/></symbol>
+<symbol id="g-keys" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2.5"/><path d="M7 10h.01M10.5 10h.01M14 10h.01M17.5 10h.01M8 14h8"/></g></g></symbol>
+<symbol id="g-launchers" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></g></symbol>
+<symbol id="g-lid" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10.5" rx="1.8"/><path d="M2.5 18.5h19"/></g></g></symbol>
+<symbol id="g-live2" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 2.8L5.6 13.3h5.4l-1 7.9 7.9-10.6h-5.5z"/></symbol>
+<symbol id="g-localsend" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.6 7.6 0 0 1 11 0M9.5 16a3.4 3.4 0 0 1 5 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></g></g></symbol>
+<symbol id="g-lock" viewBox="0 0 24 24"><path d="M8.4 10.6V8a3.6 3.6 0 0 1 7.2 0v2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="5.6" y="10.1" width="12.8" height="9.8" rx="2.4" fill="currentColor"/></symbol>
+<symbol id="g-lyrics" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 11.5h10M5 16h6"/><circle cx="17.5" cy="16.5" r="2"/><path d="M19.5 16.5V11"/></g></g></symbol>
+<symbol id="g-mcp" viewBox="0 0 24 24"><path fill="currentColor" d="M10.4 6 Q11.616 12.384 18 13.6 Q11.616 14.815999999999999 10.4 21.2 Q9.184000000000001 14.815999999999999 2.8000000000000007 13.6 Q9.184000000000001 12.384 10.4 6 Z"/><path fill="currentColor" d="M17.6 2.7 Q18.192 5.808 21.3 6.4 Q18.192 6.992000000000001 17.6 10.100000000000001 Q17.008000000000003 6.992000000000001 13.900000000000002 6.4 Q17.008000000000003 5.808 17.6 2.7 Z"/></symbol>
+<symbol id="g-meet" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4" fill="currentColor"/><path fill="currentColor" d="M4.6 19.6c.7-3.6 3.8-5.8 7.4-5.8s6.7 2.2 7.4 5.8c.1.5-.3.9-.8.9H5.4c-.5 0-.9-.4-.8-.9z"/></symbol>
+<symbol id="g-menubar2" viewBox="0 0 24 24"><rect x="3" y="3.8" width="18" height="3.4" rx="1.4" fill="currentColor"/><rect x="10.6" y="8.8" width="10.4" height="11.4" rx="2.2" fill="currentColor"/><g fill="var(--zi-bg,#fff)"><rect x="12.6" y="11.4" width="6.4" height="1.5" rx=".75"/><rect x="12.6" y="14.3" width="4.4" height="1.5" rx=".75"/><rect x="12.6" y="17.2" width="5.4" height="1.5" rx=".75"/></g></symbol>
+<symbol id="g-notes2" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="3"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></g></g></symbol>
+<symbol id="g-ocr" viewBox="0 0 24 24"><path d="M4.2 8.6V6.6a2.4 2.4 0 0 1 2.4-2.4h2M15.4 4.2h2a2.4 2.4 0 0 1 2.4 2.4v2M19.8 15.4v2a2.4 2.4 0 0 1-2.4 2.4h-2M8.6 19.8h-2a2.4 2.4 0 0 1-2.4-2.4v-2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="3.1" fill="currentColor"/></symbol>
+<symbol id="g-openrouter" viewBox="0 0 24 24"><path d="M4.6 16.4a7.9 7.9 0 1 1 14.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 14.6l3.6-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="14.6" r="2" fill="currentColor"/></symbol>
+<symbol id="g-pets" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.6 2.6C19.6 15.4 12 20 12 20z"/></symbol>
+<symbol id="g-player" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></g></g></symbol>
+<symbol id="g-pomodoro" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M10 3.5h4"/></g></g></symbol>
+<symbol id="g-prompter" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7l4 4v13h-11z"/><path d="M13.5 3.5v4h4"/></g></g></symbol>
+<symbol id="g-queue" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l1.5 1.5L9 5.5M4.5 15l1.5 1.5L9 13.5M12 7.5h8M12 15.5h8"/></g></g></symbol>
+<symbol id="g-quick" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 2.8L5.6 13.3h5.4l-1 7.9 7.9-10.6h-5.5z"/></symbol>
+<symbol id="g-record" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="3"/><path d="M16 10.5l5-2.5v8l-5-2.5"/></g></g></symbol>
+<symbol id="g-removebg" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L15.5 8.5M14 5l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 12l.6 1.4L21 14l-1.4.6L19 16l-.6-1.4L17 14l1.4-.6z"/></g></g></symbol>
+<symbol id="g-reply" viewBox="0 0 24 24"><path fill="currentColor" d="M7.4 4.6h9.2a3.6 3.6 0 0 1 3.6 3.6v4.6a3.6 3.6 0 0 1-3.6 3.6h-5.2l-4.1 3.3c-.5.4-1.1 0-1.1-.5v-2.9a3.6 3.6 0 0 1-2.4-3.5V8.2a3.6 3.6 0 0 1 3.6-3.6z"/><rect x="7.4" y="8.3" width="9.2" height="1.8" rx=".9" fill="var(--zi-bg,#fff)"/><rect x="7.4" y="11.4" width="5.6" height="1.8" rx=".9" fill="var(--zi-bg,#fff)"/></symbol>
+<symbol id="g-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-dasharray="4.4 2.05"/><circle cx="12" cy="12" r="2.3" fill="currentColor"/></symbol>
+<symbol id="g-sales" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5V13M10 19.5V8M15 19.5v-9M20 19.5V5"/></g></g></symbol>
+<symbol id="g-scroll" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v15M4.5 15.5L8 19l3.5-3.5M16 20V5M12.5 8.5L16 5l3.5 3.5"/></g></g></symbol>
+<symbol id="g-search" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></g></g></symbol>
+<symbol id="g-snap" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.8" y="4.6" width="7.6" height="14.8" rx="2"/><rect x="12.6" y="4.6" width="7.6" height="6.8" rx="2"/><rect x="12.6" y="12.6" width="7.6" height="6.8" rx="2"/></g></symbol>
+<symbol id="g-sounds" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5.5A1.5 1.5 0 0 1 4 18.5zM20 15h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5z"/></g></g></symbol>
+<symbol id="g-sources" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></g></g></symbol>
+<symbol id="g-stats" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></g></g></symbol>
+<symbol id="g-switcher" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8.5 4.5L12 13 3.5 8.5zM3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></g></g></symbol>
+<symbol id="g-tasks" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="currentColor"/><path d="M7.6 12.3l3 3 6-6" fill="none" stroke="var(--zi-bg,#fff)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="g-terminal" viewBox="0 0 24 24"><path d="M6.2 8.2l4.3 3.8-4.3 3.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="14.9" width="6.4" height="2.3" rx="1.15" fill="currentColor"/></symbol>
+<symbol id="g-textbar" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 11.5h10M5 16h6"/><circle cx="17.5" cy="16.5" r="2"/><path d="M19.5 16.5V11"/></g></g></symbol>
+<symbol id="g-transcribe" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></g></g></symbol>
+<symbol id="g-transform" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v15M4.5 15.5L8 19l3.5-3.5M16 20V5M12.5 8.5L16 5l3.5 3.5"/></g></g></symbol>
+<symbol id="g-translate" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5S14.6 18.1 12 20.5M12 3.5C9.4 5.9 8.4 8.7 8.4 12s1 6.1 3.6 8.5"/></g></g></symbol>
+<symbol id="g-tray" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5l2.2-7A2 2 0 0 1 8.1 5h7.8a2 2 0 0 1 1.9 1.5l2.2 7v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13.5h4.5l1 2h5l1-2H20"/></g></g></symbol>
+<symbol id="g-watch" viewBox="0 0 24 24"><g><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></g></g></symbol>
+<symbol id="m-agents" viewBox="0 0 24 24"><path d="M6.2 8.2l4.3 3.8-4.3 3.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="14.9" width="6.4" height="2.3" rx="1.15" fill="currentColor"/></symbol>
+<symbol id="m-away" viewBox="0 0 24 24"><mask id="lim51"><rect width="24" height="24" fill="#fff"/><circle cx="16.4" cy="8.4" r="6.6" fill="#000"/></mask><circle cx="11.4" cy="12.6" r="8" fill="currentColor" mask="url(#lim51)"/></symbol>
+<symbol id="m-checkpoints" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.4V12l3.2 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="m-clipboard" viewBox="0 0 24 24"><rect x="5.2" y="4.6" width="13.6" height="16.2" rx="2.6" fill="currentColor"/><rect x="8.6" y="2.8" width="6.8" height="4" rx="1.4" fill="var(--zi-bg,#fff)" stroke="currentColor" stroke-width="1.3"/><g fill="var(--zi-bg,#fff)"><rect x="8.2" y="10.4" width="7.6" height="1.8" rx=".9"/><rect x="8.2" y="13.9" width="5.2" height="1.8" rx=".9"/></g></symbol>
+<symbol id="m-dock" viewBox="0 0 24 24"><rect x="3" y="13.8" width="18" height="6.4" rx="2.4" fill="currentColor"/><g fill="var(--zi-bg,#fff)"><rect x="5.6" y="15.6" width="2.8" height="2.8" rx=".8"/><rect x="10.6" y="15.6" width="2.8" height="2.8" rx=".8"/><rect x="15.6" y="15.6" width="2.8" height="2.8" rx=".8"/></g><rect x="5" y="4" width="14" height="7.6" rx="1.8" fill="currentColor" opacity=".45"/></symbol>
+<symbol id="m-gadgets" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="7.4" height="7.4" rx="2.2" fill="currentColor"/><rect x="13" y="3.6" width="7.4" height="7.4" rx="2.2" fill="currentColor" opacity=".55"/><rect x="3.6" y="13" width="7.4" height="7.4" rx="2.2" fill="currentColor" opacity=".55"/><rect x="13" y="13" width="7.4" height="7.4" rx="2.2" fill="currentColor" transform="rotate(14 16.7 16.7)"/></symbol>
+<symbol id="m-guard" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.9l7.3 2.8v5.8c0 4.6-3 8-7.3 9.6-4.3-1.6-7.3-5-7.3-9.6V5.7z"/><path d="M8.6 12.1l2.4 2.4 4.4-4.6" fill="none" stroke="var(--zi-bg,#fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="m-hub" viewBox="0 0 24 24"><path d="M4.6 16.4a7.9 7.9 0 1 1 14.8 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 14.6l3.6-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="14.6" r="2" fill="currentColor"/></symbol>
+<symbol id="m-island" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8.4 8.3h7.2a3.7 3.7 0 0 1 0 7.4H8.4a3.7 3.7 0 0 1 0-7.4z M16 12a1.15 1.15 0 1 0-2.3 0a1.15 1.15 0 1 0 2.3 0z"/><rect x="3" y="4.4" width="18" height="1.2" rx=".6" fill="currentColor" opacity=".35"/></symbol>
+<symbol id="m-launcher" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/><rect x="3.6" y="9.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/><rect x="3.6" y="15.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/><rect x="9.6" y="3.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/><rect x="9.6" y="9.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/><rect x="9.6" y="15.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/><rect x="15.6" y="3.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/><rect x="15.6" y="9.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/><rect x="15.6" y="15.6" width="4.8" height="4.8" rx="1.4" fill="currentColor"/></symbol>
+<symbol id="m-look" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="currentColor" opacity=".35"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4 6 6 0 0 0 0-16.4Z" fill="currentColor"/><circle cx="8.4" cy="9.2" r="1.5" fill="currentColor"/><circle cx="7.6" cy="13.6" r="1.2" fill="currentColor" opacity=".8"/></symbol>
+<symbol id="m-menubar" viewBox="0 0 24 24"><rect x="3" y="3.8" width="18" height="3.4" rx="1.4" fill="currentColor"/><rect x="10.6" y="8.8" width="10.4" height="11.4" rx="2.2" fill="currentColor"/><g fill="var(--zi-bg,#fff)"><rect x="12.6" y="11.4" width="6.4" height="1.5" rx=".75"/><rect x="12.6" y="14.3" width="4.4" height="1.5" rx=".75"/><rect x="12.6" y="17.2" width="5.4" height="1.5" rx=".75"/></g></symbol>
+<symbol id="m-prompts" viewBox="0 0 24 24"><path fill="currentColor" d="M7.4 4.6h9.2a3.6 3.6 0 0 1 3.6 3.6v4.6a3.6 3.6 0 0 1-3.6 3.6h-5.2l-4.1 3.3c-.5.4-1.1 0-1.1-.5v-2.9a3.6 3.6 0 0 1-2.4-3.5V8.2a3.6 3.6 0 0 1 3.6-3.6z"/><rect x="7.4" y="8.3" width="9.2" height="1.8" rx=".9" fill="var(--zi-bg,#fff)"/><rect x="7.4" y="11.4" width="5.6" height="1.8" rx=".9" fill="var(--zi-bg,#fff)"/></symbol>
+<symbol id="m-shot" viewBox="0 0 24 24"><path d="M4.2 8.6V6.6a2.4 2.4 0 0 1 2.4-2.4h2M15.4 4.2h2a2.4 2.4 0 0 1 2.4 2.4v2M19.8 15.4v2a2.4 2.4 0 0 1-2.4 2.4h-2M8.6 19.8h-2a2.4 2.4 0 0 1-2.4-2.4v-2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="3.1" fill="currentColor"/></symbol>
+<symbol id="m-snap" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.8" y="4.6" width="7.6" height="14.8" rx="2"/><rect x="12.6" y="4.6" width="7.6" height="6.8" rx="2"/><rect x="12.6" y="12.6" width="7.6" height="6.8" rx="2"/></g></symbol>
+<symbol id="m-unlock" viewBox="0 0 24 24"><path d="M4.2 8.2V6.6a2.4 2.4 0 0 1 2.4-2.4h1.6M15.8 4.2h1.6a2.4 2.4 0 0 1 2.4 2.4v1.6M19.8 15.8v1.6a2.4 2.4 0 0 1-2.4 2.4h-1.6M8.2 19.8H6.6a2.4 2.4 0 0 1-2.4-2.4v-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="currentColor"><rect x="8.3" y="8.6" width="1.9" height="3" rx=".95"/><rect x="13.8" y="8.6" width="1.9" height="3" rx=".95"/></g><path d="M12.3 9v3.6h-1M9.2 15.2c1.6 1.4 4 1.4 5.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="m-voice" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4.4" y="8.80" width="2.3" height="6.4" rx="1.15"/><rect x="7.9" y="6.50" width="2.3" height="11" rx="1.15"/><rect x="11.4" y="4.20" width="2.3" height="15.6" rx="1.15"/><rect x="14.9" y="7.00" width="2.3" height="10" rx="1.15"/><rect x="18.4" y="9.20" width="2.3" height="5.6" rx="1.15"/></g></symbol>
+<symbol id="m-widgets" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.6" y="3.6" width="7.6" height="7.6" rx="2.3"/><circle cx="16.6" cy="7.4" r="3.8"/><rect x="3.6" y="12.8" width="7.6" height="7.6" rx="2.3"/><rect x="12.8" y="12.8" width="7.6" height="7.6" rx="2.3"/></g></symbol>
+<symbol id="m-wrapped" viewBox="0 0 24 24"><path fill="currentColor" d="M10.4 6 Q11.616 12.384 18 13.6 Q11.616 14.815999999999999 10.4 21.2 Q9.184000000000001 14.815999999999999 2.8000000000000007 13.6 Q9.184000000000001 12.384 10.4 6 Z"/><path fill="currentColor" d="M17.6 2.7 Q18.192 5.808 21.3 6.4 Q18.192 6.992000000000001 17.6 10.100000000000001 Q17.008000000000003 6.992000000000001 13.900000000000002 6.4 Q17.008000000000003 5.808 17.6 2.7 Z"/></symbol>
+</svg>
+<script src="cards.js"></script>
+</body>
 </html>

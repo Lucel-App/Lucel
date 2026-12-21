@@ -1,5 +1,5 @@
 // Shrinks a PNG from Playwright (8-bit RGBA) to a 256-color palette PNG with alpha, so README images stay small.
-// No dependencies: Node's zlib, median cut for the palette, light Floyd–Steinberg dithering against banding in the silk.
+// No dependencies: Node's zlib, median cut for the palette, light Floyd–Steinberg dithering against banding in the glows.
 //   const quantize = require('./quantize.cjs'); quantize(buffer) -> buffer
 const zlib = require('zlib');
 
