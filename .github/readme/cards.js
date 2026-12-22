@@ -1,5 +1,3 @@
-// Fills in the icons and draws the two animated images. window.frame(id, t) sets the picture for second t of the loop,
-// so render.cjs can take every frame exactly. Open cards.html in a browser to watch it play.
 document.documentElement.classList.toggle('inter', !/Mac/.test(navigator.platform));
 document.querySelectorAll('[data-i]').forEach((el) => { el.innerHTML = `<svg><use href="#${el.dataset.i}"/></svg>`; });
 
@@ -9,14 +7,12 @@ const clamp = (v) => Math.min(1, Math.max(0, v));
 const out = (v) => 1 - Math.pow(1 - clamp(v), 4);
 const soft = (v) => { const x = clamp(v); return x * x * (3 - 2 * x); };
 const mix = (a, b, v) => a + (b - a) * v;
-// 0 → 1 after `from`, back to 0 before `to`.
 const span = (t, from, to, inn = 0.55, outt = 0.35) => out((t - from) / inn) * (1 - soft((t - to + outt) / outt));
 
 function hero(t) {
   const root = $('#hero'), T = 16, at = [0, 4, 7, 10, 13, 16];
   $('.ringx', root).style.transform = `rotateY(${-11.25 - 180 * (t / T)}deg)`;
 
-  // Captions and progress
   $$('.caps p', root).forEach((p, i) => {
     const a = soft((t - at[i]) / 0.3) * (1 - soft((t - at[i + 1] + 0.25) / 0.25));
     p.style.opacity = i === 0 && t < 0.3 ? 1 : a;
@@ -24,7 +20,6 @@ function hero(t) {
   });
   $$('.steps i', root).forEach((s, i) => { s.style.transform = `scaleX(${clamp((t - at[i]) / (at[i + 1] - at[i]))})`; });
 
-  // 1. The agent asks, the cursor allows it
   const open = span(t, 0.15, 3.35, 0.6, 0.4), done = out((t - 2.95) / 0.4) * (1 - soft((t - 3.75) / 0.25));
   const notch = $('.notch', root), w = Math.max(mix(18, 66, open), mix(18, 38, done)), h = Math.max(mix(4.4, 27.8, open), mix(4.4, 6.6, done));
   notch.style.cssText = `width:${w}cqw;height:${h}cqw;border-radius:0 0 ${mix(1.4, 4.2, open)}cqw ${mix(1.4, 4.2, open)}cqw;opacity:${1 - soft((t - 7) / 0.3) * (1 - soft((t - 9.8) / 0.3))}`;
@@ -37,14 +32,12 @@ function hero(t) {
   $('.btns b:last-child', ask).style.filter = `brightness(${1 + 0.35 * press + 0.12 * soft((t - 2.1) / 0.2)})`;
   $('.btns b:last-child', ask).style.transform = `scale(${1 - press * 0.05})`;
 
-  // 2. Dock
   const d = span(t, 4, 7);
   const dock = $('.dock', root);
   dock.style.cssText = `opacity:${d > 0.01 ? 1 : 0};transform:translate(-50%, ${(1 - d) * 160}%)`;
   [...dock.children].forEach((c, i) => { c.style.transform = `translateY(${(1 - out((t - 4.1 - i * 0.07) / 0.7)) * 9}cqw)`; });
   $$('.dock > *', root).forEach((c, i) => { const b = soft((t - 5.2 - i * 0.16) / 0.22) * (1 - soft((t - 5.45 - i * 0.16) / 0.28)); c.style.translate = `0 ${-1.8 * b}cqw`; });
 
-  // 3. Launcher
   const l = span(t, 7, 10);
   const grid = $('.grid', root);
   grid.style.opacity = l;
@@ -52,7 +45,6 @@ function hero(t) {
   $('.wall', root).style.filter = `blur(${l * 1.1}cqw)`;
   $('.mbar', root).style.opacity = 1 - l;
 
-  // 4. Snap: two windows glide into their halves
   const s = span(t, 10, 13, 0.4), snap = out((t - 10.95) / 0.75), snapB = out((t - 11.5) / 0.75);
   const place = (el, a, b, v) => { const k = ['left', 'top', 'width', 'height']; el.style.cssText = k.map((n, i) => `${n}:${mix(a[i], b[i], v)}cqw`).join(';') + `;opacity:${s};transform:scale(${mix(0.94, 1, s)})`; };
   place($('#winA'), [16, 13, 44, 38], [1.2, 5.6, 48.2, 55.6], snap);
@@ -61,7 +53,6 @@ function hero(t) {
   $('.zone', root).style.cssText = `left:1.2cqw;top:5.6cqw;width:48.2cqw;height:55.6cqw;opacity:${zone * s}`;
   $('.keys', root).style.opacity = soft((t - 10.4) / 0.25) * s;
 
-  // 5. Clipboard
   const c = span(t, 13, 15.95, 0.5, 0.35);
   const clip = $('.clip', root);
   clip.style.cssText = `opacity:${c};transform:translate(-50%, -48%) scale(${mix(0.93, 1, c)})`;
@@ -87,7 +78,6 @@ function notch(t) {
   asks.forEach((a, k) => { a.style.cssText = `position:absolute;left:50%;top:0;width:${full}px;margin-left:${-full / 2}px;opacity:${k === i ? soft((v - 0.55) / 0.4) : 0}`; });
   pill.style.opacity = 1 - soft(v / 0.35);
   pill.style.height = (phone ? 44 : 48) + 'px';
-  // Cursor: allow, step aside, allow again
   const hit = [2.9, 6.6];
   const press = hit.reduce((s, h) => s + soft((t - h) / 0.12) * (1 - soft((t - h - 0.16) / 0.16)), 0);
   const near = clamp(out((t - 1.7) / 1) * (1 - soft((t - 3.6) / 0.8)) + out((t - 5.4) / 1) * (1 - soft((t - 7.2) / 0.8)));

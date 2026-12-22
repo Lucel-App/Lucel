@@ -1,12 +1,3 @@
-// Renders the README images from cards.html. Every <section class="frame" id="…"> becomes ../assets/<id>.png at 900 px,
-// plus <id>-phone.png at 430 px where data-phone is set. Sections with data-loop also become an animated <id>.webp.
-//
-//   node .github/readme/render.cjs             all images
-//   node .github/readme/render.cjs hero end    only some, by id
-//   env STILLS=1 node …                        skip the animations
-//
-// Needs Playwright with Chromium ($PLAYWRIGHT, or a plain `require('playwright')`) and ffmpeg with libwebp for the animations.
-// To watch the animations while you edit, open cards.html in a browser.
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -21,7 +12,7 @@ const OUT = path.join(__dirname, '..', 'assets');
 const SIZES = [{ suffix: '', width: 900, loopScale: 1.5 }, { suffix: '-phone', width: 430, loopScale: 1.8 }];
 const FPS = 15;
 const QUALITY = 66;
-const START = 1;      // The loop starts here, so the very first frame already shows an approval.
+const START = 1;
 const TABS = Math.min(4, os.cpus().length);
 const only = process.argv.slice(2);
 const size = (file) => Math.round(fs.statSync(file).size / 1024) + ' KB';
@@ -35,7 +26,6 @@ async function open(browser, width, scale) {
   return page;
 }
 
-// Takes every frame of a loop in a few tabs at once and returns the encoder, which keeps working in the background.
 async function loop(browser, { id, seconds, scale }, { suffix, width, loopScale }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lucel-readme-'));
   const total = Math.round(seconds * FPS);
@@ -72,7 +62,6 @@ async function loop(browser, { id, seconds, scale }, { suffix, width, loopScale 
     for (const card of cards) {
       if ((only.length && !only.includes(card.id)) || (variant.suffix && !card.phone)) continue;
       const file = path.join(OUT, card.id + variant.suffix + '.png');
-      // 256 colors with alpha: a third of the size, and light dithering keeps the glows smooth.
       fs.writeFileSync(file, quantize(await (await page.$('#' + card.id)).screenshot({ type: 'png', omitBackground: true })));
       console.log(path.basename(file), size(file));
       if (card.seconds && !process.env.STILLS) encoders.push((await loop(browser, card, variant))());

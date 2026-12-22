@@ -1,4 +1,3 @@
-/* Look of the README images: black, white and one lilac, like lucel.app. Desktop frames are 900 px wide, phones get 430 px. */
 :root {
   --fg: #f5f5f7; --dim: #a1a1a6; --dim2: #86868b; --card: #161618; --link: #a98bff; --accent: #7b4ff0; --ok: #30d158;
   --display: -apple-system, 'system-ui', BlinkMacSystemFont, 'SF Pro Display', 'Inter Display', Inter, 'Helvetica Neue', sans-serif;
@@ -8,7 +7,6 @@
   --button: linear-gradient(180deg, #9069ff, #6b3de4);
   --line: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
-/* Linux has no SF Pro: use the same fallback as the website there. */
 html.inter { --display: 'Inter Display', Inter, sans-serif; --text: Inter, sans-serif; --mono: 'JetBrains Mono', monospace; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,7 +40,6 @@ h2 span { display: block; color: var(--dim2); }
 .phone-only { display: none; }
 .wide-only { display: contents; }
 
-/* ---------- Hero ---------- */
 #hero { height: 806px; background: radial-gradient(58% 42% at 50% 60%, rgba(105, 66, 220, 0.42), transparent 72%), radial-gradient(30% 26% at 80% 80%, rgba(255, 110, 180, 0.13), transparent 70%), #000; }
 .hero__bar { position: absolute; inset: 26px 34px auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 11px; font: 700 25px/1 var(--display); letter-spacing: -0.2px; }
@@ -74,7 +71,6 @@ h2 span { display: block; color: var(--dim2); }
 .caps p { position: absolute; inset: 0; text-align: center; font: 700 30px/40px var(--display); letter-spacing: -0.4px; white-space: nowrap; }
 .caps span { color: var(--dim2); }
 
-/* ---------- The screen of the Mac. All sizes follow its width (cqw). ---------- */
 .screen { position: relative; overflow: hidden; aspect-ratio: 1023 / 640; border-radius: 8px; background: #1b1f5c; container-type: inline-size; color: #fff; letter-spacing: 0; isolation: isolate; }
 .screen > * { position: absolute; }
 .wall { inset: -2%; background: url('src/wall.svg') center / cover; }
@@ -131,7 +127,6 @@ h2 span { display: block; color: var(--dim2); }
 .clip .row kbd { margin-left: auto; color: rgba(255, 255, 255, 0.55); font: 500 1.9cqw/1 var(--text); }
 .clip .row.on { background: #0a6fe0; }
 
-/* ---------- Download button, numbers ---------- */
 #download { width: 408px; padding: 8px 14px 30px; }
 #download .btn { width: 100%; height: 76px; font-size: 25px; }
 #numbers { display: grid; grid-template-columns: 0.95fr 1.25fr 1.05fr 0.95fr 0.95fr; padding: 36px 14px 34px 38px; background: radial-gradient(60% 130% at 72% 110%, rgba(105, 66, 220, 0.35), transparent 72%), #0a0a0d; }
@@ -139,7 +134,6 @@ h2 span { display: block; color: var(--dim2); }
 #numbers b { display: block; font: 700 62px/1 var(--display); letter-spacing: -1.6px; }
 #numbers span { display: block; margin-top: 10px; color: var(--dim); font-size: 17px; line-height: 1.32; text-wrap: balance; }
 
-/* ---------- Tiles ---------- */
 .head { padding: 44px 46px 0; }
 .head h2 { margin-top: 18px; }
 .head .lead { max-width: 640px; margin-top: 18px; }
@@ -180,7 +174,6 @@ h2 span { display: block; color: var(--dim2); }
 .pr span { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); font-size: 18px; font-weight: 600; }
 .pr code { padding: 6px 10px; border-radius: 9px; background: rgba(191, 139, 255, 0.17); color: #cfb0ff; font-size: 15.5px; font-weight: 500; }
 
-/* Notch approval, large */
 #notch { background: radial-gradient(70% 60% at 50% 100%, rgba(105, 66, 220, 0.4), transparent 72%), #050507; }
 .desk { position: relative; overflow: hidden; height: 430px; margin: 34px 46px 0; border-radius: 26px 26px 0 0; background: url('src/wall.svg') center 74% / cover; box-shadow: 0 0 0 7px #0c0c0f, 0 0 0 8.5px #4c4c54, 0 -20px 120px -10px rgba(123, 79, 240, 0.6); }
 .desk__bar { position: absolute; inset: 0 0 auto; height: 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font: 600 15px/1 var(--text); }
@@ -204,7 +197,6 @@ h2 span { display: block; color: var(--dim2); }
 .agents p { width: 100%; margin-bottom: 8px; text-align: center; color: var(--fg); font-size: 19px; font-weight: 600; }
 .agents span { padding: 9px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); font-size: 17px; font-weight: 500; }
 
-/* Away Mode */
 #away { height: 580px; background: radial-gradient(60% 30% at 50% 100%, rgba(255, 143, 199, 0.16), transparent 70%), linear-gradient(180deg, #05050a, #111a50 66%, #0a0e2c); }
 #away .stars { position: absolute; left: 0; top: 0; }
 .moon { position: absolute; right: 74px; top: 58px; width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 28% 40%, transparent 53%, #f1ecff 54.5%); filter: drop-shadow(0 0 26px rgba(190, 165, 255, 0.75)); }
@@ -229,7 +221,6 @@ h2 span { display: block; color: var(--dim2); }
 .week div b { display: block; font: 700 58px/1 var(--display); letter-spacing: -1.4px; }
 .week div small { color: rgba(255, 255, 255, 0.88); font-size: 17px; }
 
-/* ---------- The rest of the Mac ---------- */
 .tile .screen { flex: none; margin: 24px -28px -28px; border-radius: 0; aspect-ratio: auto; height: 268px; }
 .tile .screen .wall { inset: 0; }
 #mac .tile { min-height: 0; }
@@ -266,7 +257,6 @@ h2 span { display: block; color: var(--dim2); }
 .mbar.chips span.on { background: rgba(255, 255, 255, 0.24); }
 .mbar.chips svg { width: 17px; height: 17px; }
 
-/* Details of the small screens */
 .pill { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-size: 17px; }
 .desk .cursor { position: absolute; width: 34px; height: 34px; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5)); }
 .mini, .veil2 { inset: 0; }
@@ -301,19 +291,16 @@ h2 span { display: block; color: var(--dim2); }
   .w[data-w='clock'], .w[data-w='play'], .w[data-w='todo'] { display: none; }
 }
 
-/* ---------- Gadgets ---------- */
 #gadgets { padding-bottom: 46px; background: radial-gradient(60% 60% at 50% 110%, rgba(105, 66, 220, 0.5), transparent 72%), #08080b; }
 .wallx { display: grid; grid-template-columns: repeat(12, 1fr); gap: 15px; margin: 38px 46px 0; }
 .wallx .ico { --s: 100%; height: auto; aspect-ratio: 1; }
 .wallx .ico.off { background: linear-gradient(180deg, #2b2b31, #1c1c20); color: #8d8d95; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
 
-/* ---------- End ---------- */
 #end { display: flex; flex-direction: column; align-items: center; padding: 58px 40px 56px; text-align: center; background: radial-gradient(60% 62% at 50% 0%, rgba(123, 79, 240, 0.55), transparent 72%), radial-gradient(40% 40% at 84% 104%, rgba(255, 110, 180, 0.2), transparent 70%), #050507; }
 #end img { width: 104px; height: 104px; filter: drop-shadow(0 18px 44px rgba(123, 79, 240, 0.95)); }
 #end h2 { margin-top: 26px; font-size: 66px; letter-spacing: -1.5px; }
 #end .lead { max-width: 600px; margin: 18px 0 30px; }
 
-/* ---------- Phones ---------- */
 @media (max-width: 600px) {
   .frame, .tile { border-radius: 26px; }
   h2 { font-size: 40px; letter-spacing: -0.8px; }
